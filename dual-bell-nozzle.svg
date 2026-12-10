@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="title desc" font-family="'Times New Roman', Times, serif" font-size="14">
+  <title id="title">Flow in a dual-bell nozzle</title>
+  <desc id="desc">a) Sea-level mode: the flow separates at the wall inflection, with shocks, a shear layer, expansion waves and recirculating flow in the nozzle extension. b) Altitude mode: the flow stays attached to the whole nozzle, with expansion waves at the inflection and the exit, a shock, and a shear layer leaving the exit.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="640" height="520" fill="#fff"/>
+
+  <!-- a) Sea-level mode -->
+  <g fill="none" stroke="#000">
+    <line x1="40" y1="230" x2="628" y2="230" stroke-width="1.2" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+    <path d="M54,230 V198 H64 C72,198 76,212 90,212 C100,212 106,204 114,198 C160,163 250,142 320,134 C380,108 470,64 548,50" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M320,134 L400,176 L448,163 M400,176 V230" stroke-width="1.5"/>
+    <path d="M320,134 L440,153 L614,103 M320,134 L448,163 L614,121" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <path d="M448,163 L470,196 M448,163 L480,192 M448,163 L490,186 M448,163 L498,179" stroke-width="1"/>
+    <path d="M518,72 C470,84 420,100 412,118 C406,134 440,136 488,128" stroke-width="1.2" marker-end="url(#arrow)"/>
+    <g stroke-width="0.8" marker-end="url(#arrow)">
+      <line x1="446" y1="62" x2="452" y2="88"/>
+      <line x1="590" y1="90" x2="592" y2="106"/>
+      <line x1="326" y1="212" x2="349" y2="154"/>
+      <line x1="338" y1="212" x2="424" y2="171"/>
+      <line x1="343" y1="220" x2="396" y2="220"/>
+      <line x1="510" y1="198" x2="495" y2="187"/>
+    </g>
+  </g>
+  <g fill="#000">
+    <text x="12" y="236" font-weight="bold">a)</text>
+    <text x="350" y="56">recirculating flow</text>
+    <text x="556" y="86">shear layer</text>
+    <text x="298" y="225">shocks</text>
+    <text x="512" y="204">expansion</text>
+    <text x="512" y="219">waves</text>
+  </g>
+
+  <!-- b) Altitude mode -->
+  <g fill="none" stroke="#000">
+    <line x1="40" y1="500" x2="628" y2="500" stroke-width="1.2" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+    <path d="M54,500 V468 H64 C72,468 76,482 90,482 C100,482 106,474 114,468 C160,433 250,412 320,404 C380,378 470,334 548,320" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M328,404 C380,388 450,370 520,360" stroke-width="1.5"/>
+    <path d="M320,404 L342,448 M320,404 L352,444 M320,404 L362,438 M320,404 L370,430 M548,320 L558,370 M548,320 L568,366 M548,320 L578,360 M548,320 L586,352" stroke-width="1"/>
+    <path d="M548,320 L614,296 M548,320 L614,306" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <g stroke-width="0.8" marker-end="url(#arrow)">
+      <line x1="522" y1="289" x2="572" y2="308"/>
+      <line x1="458" y1="400" x2="437" y2="379"/>
+      <line x1="396" y1="470" x2="366" y2="444"/>
+      <line x1="486" y1="470" x2="568" y2="375"/>
+    </g>
+  </g>
+  <g fill="#000">
+    <text x="12" y="506" font-weight="bold">b)</text>
+    <text x="450" y="292">shear layer</text>
+    <text x="452" y="414">shock</text>
+    <text x="392" y="482">expansion waves</text>
+  </g>
+</svg>
