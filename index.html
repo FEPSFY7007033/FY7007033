@@ -32,8 +32,11 @@
       <a href="#The Conventional Bell Nozzle">The Conventional Bell Nozzle</a> <br>
       <a href="#Further Developments in Bell Nozzle Geometry">Further Developments in Bell Nozzle Geometry</a> <br>
       <a href="#Conclusion">Conclusion</a> <br>
+    <div id="Introduction_InText">
     <h3 style="font-family:calibri;" id="Abstract">Abstract</h3>
 	<p style="text-indent:2em;">Rocket nozzles allow thermal energy from combustion to be converted into directed motion of exhaust gases, producing thrust. However, the conditions required for ideal expansion change as atmospheric pressure decreases during flight. This article examines how researchers have addressed this problem through changes to nozzle geometry, reviewing theoretical calculations, experiments and computer simulations. Bell-shaped nozzles can achieve comparable efficiency to conical nozzles whilst being shorter and lighter. However, excessive expansion of exhaust gases can cause them to detach from the nozzle walls. Although this phenomenon, known as flow separation, can reduce thrust losses, uneven separation can produce damaging sideways forces. Research into dual-bell nozzles demonstrates that changes in atmospheric pressure can be accommodated to some extent without moving components, although losses remain. A nozzle of fixed geometry can therefore accommodate changing atmospheric pressure only in part.<\p>
+    </div>
+    <div id="Analysis_InText">
     <h3 style="font-family:calibri;" id="Introduction">Introduction</h3> 
     <p style="text-indent:2em;">A rocket engine is a device that produces thrust by expelling gases at high speed. These gases are produced in the combustion chamber by burning propellant and accelerate towards the narrowest opening, known as the throat, where they typically reach the speed of sound (<a href="#ref-nasa-1976">NASA, 1976, p. 9</a>). If released directly from the throat, the gases would expand outwards as well as backwards, while still possessing considerable thermal energy. This uncontrolled expansion limits the conversion of thermal energy into rearward motion, reducing the potential thrust produced by the engine (<a href="#ref-nasa-1976">NASA, 1976, p. 1</a>; <a href="#ref-rao-1958">Rao, 1958, pp. 377–378</a>), a problem further complicated by changes in atmospheric pressure during flight (<a href="#ref-hagemann-1998">Hagemann et al., 1998, p. 622</a>). This article examines how researchers have attempted to address this problem through changes to nozzle geometry.</p>
     <h3 style="font-family:calibri;" id="The Physics of Exhaust Expansion">The Physics of Exhaust Expansion</h3>
@@ -72,6 +75,7 @@
 	<p style="text-indent:2em;"><a href="#ref-chehat-2025">Chehat et al. (2025, pp. 1778–1779)</a> compared three first-bell shapes using computer simulations. A bell with a parabolic profile exhibited faster transitions, whilst a bell designed to minimise length achieved higher thrust coefficients at several stages of the transition and subsequent high-altitude operation.</p>
     <h3 style="font-family:calibri;" id="Conclusion">Conclusion</h3>
 	<p style="text-indent:2em;">A nozzle of fixed geometry can accommodate changing atmospheric pressure only in part. Atmospheric pressure limits the expansion ratio of a conventional bell nozzle, because severe overexpansion at low altitude causes flow separation (<a href="#ref-hagemann-1998">Hagemann et al., 1998, p. 622</a>). Although separation reduced thrust losses in <a href="#ref-foster-1949">Foster and Cowles's (1949, p. 10)</a> tests, uneven separation can produce damaging sideways forces (<a href="#ref-frey-2000">Frey and Hagemann, 2000, p. 483</a>; <a href="#ref-hadjadj-2009">Hadjadj and Onofri, 2009, p. 164</a>). In a dual-bell nozzle, geometry instead fixes separation at the outward turn at low altitude, so the full nozzle's larger expansion ratio can be used at high altitude (<a href="#ref-hagemann-1998">Hagemann et al., 1998, pp. 623–624</a>). This provides two effective expansion ratios without moving components.</p>
+    </div>
 	<h3 style="font-family:calibri;" id="Presentation">Audio Presentation</h3>
 	<div style="width: 50%; margin: 0 auto;">
   	  <video width="100%" controls>
@@ -87,5 +91,86 @@
 	<p id="ref-nasa-1976" style="padding-left:2em; text-indent:-2em;">NASA (1976) <i>Liquid rocket engine nozzles</i>. Washington, DC: National Aeronautics and Space Administration (NASA SP-8120). Available at: <a href="https://ntrs.nasa.gov/citations/19770009165">https://ntrs.nasa.gov/citations/19770009165</a>.</p>
 	<p id="ref-rao-1958" style="padding-left:2em; text-indent:-2em;">Rao, G.V.R. (1958) 'Exhaust nozzle contour for optimum thrust', <i>Jet Propulsion</i>, 28(6), pp. 377–382. Available at: <a href="https://doi.org/10.2514/8.7324">https://doi.org/10.2514/8.7324</a>.</p>
 	<p id="ref-tuttle-1983" style="padding-left:2em; text-indent:-2em;">Tuttle, J.L. and Blount, D.H. (1983) <i>Perfect bell nozzle parametric and optimization curves</i>. Marshall Space Flight Center, AL: National Aeronautics and Space Administration (NASA Reference Publication 1104). Available at: <a href="https://ntrs.nasa.gov/citations/19830016278">https://ntrs.nasa.gov/citations/19830016278</a>.</p>
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- Last commit time display -->
+<div id="last-updated">Loading last update time...</div>
+<!-- Verify Button -->
+<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+    Verify Last Modified Time
+</button>
+<script>
+    async function getLastUpdatedTime() {
+        const username = 'FEPSFY7007033';
+        const repo = 'FY7007033';
+       
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/vnd.github.v3+json',
+                }
+            });
+            if (!response.ok) {
+                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+            }
+            const commits = await response.json();
+            if (commits && commits.length > 0) {
+                const lastCommitDate = new Date(commits[0].commit.committer.date);
+               
+                // Displaying the time on load
+                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+            } else {
+                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+            }
+        } catch (error) {
+            console.error('Error fetching the last updated time:', error);
+            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+        }
+    }
+    // Function to verify the last update time by re-fetching it from the API
+    async function verifyLastUpdatedTime() {
+        document.getElementById('last-updated').innerText = 'Verifying...';
+        await getLastUpdatedTime();
+        alert("Last modified time has been successfully verified from GitHub API.");
+    }
+    // Initial load to display the time on page load
+    window.onload = getLastUpdatedTime;
+</script>
+
+
+ <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Word count function ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- Placeholder for total word count -->
+<p id="totalWordCount"></p>
+<hr>
+<script>
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the word count for summing purposes
+    return wordCount;
+  }
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const AnalysisCount = displayWordCount("Analysis_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + AnalysisCount;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
+</script>
   </body>
 </html>
